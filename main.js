@@ -120,17 +120,17 @@ function clearError(field) {
     field.removeAttribute('aria-invalid');
 }
 
-// --- Update Banner (TEMPORARY: auto-disappears after 2026-04-24) ---
+// --- Update Banner (TEMPORARY: auto-disappears after 2026-05-11) ---
 
 (function () {
-    const EXPIRES = Date.parse('2026-04-24T23:59:59');
-    const DISMISS_KEY = 'gakk-update-banner-2026-04-17';
+    const EXPIRES = Date.parse('2026-05-11T23:59:59');
+    const DISMISS_KEY = 'gakk-update-banner-2026-04-28';
 
     if (Date.now() >= EXPIRES) return;
     try {
         if (localStorage.getItem(DISMISS_KEY) === '1') return;
     } catch (e) { /* private mode — continue and show banner */ }
-    if (/references\.html$/i.test(location.pathname)) return;
+    if (/case-study-fqhc-turnaround\.html$/i.test(location.pathname)) return;
 
     const banner = document.createElement('div');
     banner.className = 'update-banner';
@@ -138,7 +138,7 @@ function clearError(field) {
     banner.innerHTML =
         '<div class="update-banner-inner">' +
             '<p class="update-banner-text">' +
-                '<a href="references.html">New reference letters from Rural Health Group and Metro Community Health Center &rarr;</a>' +
+                '<a href="case-study-fqhc-turnaround.html">New case study: Two payrolls from closing &mdash; inside an FQHC turnaround &rarr;</a>' +
             '</p>' +
             '<button class="update-banner-close" type="button" aria-label="Dismiss">&times;</button>' +
         '</div>';
